@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Backwark — Granular email backup and point-in-time restore</title>
+    <meta
+      name="description"
+      content="Back up Stalwart and IMAP mail servers and restore a message, a folder or a whole mailbox from any point in time."
+    />
+    <link rel="canonical" href="https://backwark.com/" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F5F2" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1318" />
+    <meta name="color-scheme" content="light dark" />
+
+    <meta property="og:site_name" content="Backwark" />
+    <meta property="og:title" content="Backwark: granular email backup and point-in-time restore" />
+    <meta
+      property="og:description"
+      content="Back up Stalwart and IMAP mail servers and restore a message, a folder or a whole mailbox from any point in time."
+    />
+    <meta property="og:url" content="https://backwark.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://backwark.com/og/og-dark.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Backwark logo with the tagline: Granular email backup and point-in-time restore"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://backwark.com/og/og-dark.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand-link" href="/" aria-label="Backwark home">
+        <img
+          class="brand-mark brand-mark--light"
+          src="/brand/logo/lockup-horizontal-light.svg"
+          alt="Backwark"
+          width="168"
+          height="32"
+        />
+        <img
+          class="brand-mark brand-mark--dark"
+          src="/brand/logo/lockup-horizontal-dark.svg"
+          alt=""
+          width="168"
+          height="32"
+          aria-hidden="true"
+        />
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#restore">Restore</a>
+        <a href="#protect">Protect</a>
+        <a class="btn btn-primary btn-compact" href="https://app.backwark.com">Open app</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <p class="brand-word" aria-hidden="true">Backwark</p>
+          <h1 id="hero-heading">Restore any message from any moment.</h1>
+          <p class="hero-lead">
+            Granular email backup for Stalwart and IMAP — pick a point in time, then restore a
+            message, a folder, or a whole mailbox.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://app.backwark.com">Open app</a>
+            <a class="btn btn-ghost" href="#restore">See how restore works</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <picture>
+            <source
+              media="(prefers-color-scheme: dark)"
+              srcset="/brand/mockups/overview-dark.png"
+            />
+            <img
+              class="hero-shot"
+              src="/brand/mockups/overview-light.png"
+              alt=""
+              width="1440"
+              height="900"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </picture>
+        </div>
+      </section>
+
+      <section class="section restore" id="restore" aria-labelledby="restore-heading">
+        <div class="section-inner">
+          <p class="eyebrow">Restore</p>
+          <h2 id="restore-heading">Three steps. Always one click away.</h2>
+          <p class="section-lead">
+            Choose what to bring back, the snapshot that holds it, and where it should land —
+            never destructive by default.
+          </p>
+          <ol class="steps">
+            <li>
+              <span class="step-num">1</span>
+              <div>
+                <h3>What</h3>
+                <p>A message, folder, mailbox, or whole domain.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>
+                <h3>Point in time</h3>
+                <p>Browse snapshots, search inside them, pick the exact moment.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>
+                <h3>Where</h3>
+                <p>Original location into a dated folder, another folder, or another account.</p>
+              </div>
+            </li>
+          </ol>
+          <figure class="product-figure">
+            <picture>
+              <source
+                media="(prefers-color-scheme: dark)"
+                srcset="/brand/mockups/restore-step2-dark.png"
+              />
+              <img
+                src="/brand/mockups/restore-step2-light.png"
+                alt="Backwark restore wizard showing a calendar of snapshots and folder tree"
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section protect" id="protect" aria-labelledby="protect-heading">
+        <div class="section-inner">
+          <p class="eyebrow">Protect</p>
+          <h2 id="protect-heading">Connect a source. Keep mail recoverable.</h2>
+          <p class="section-lead">
+            Start with Stalwart over JMAP; IMAP follows. Schedules and retention stay clear so
+            every mailbox has a path back.
+          </p>
+          <ul class="pillars">
+            <li>
+              <h3>Sources</h3>
+              <p>Connect mail servers, discover domains, and prove the connection before you save.</p>
+            </li>
+            <li>
+              <h3>Snapshots</h3>
+              <p>Point-in-time copies you can search — not opaque archives you hope to unpack later.</p>
+            </li>
+            <li>
+              <h3>Portal</h3>
+              <p>End users search their own mail, pick a date, and restore without the full admin console.</p>
+            </li>
+          </ul>
+          <figure class="product-figure">
+            <picture>
+              <source
+                media="(prefers-color-scheme: dark)"
+                srcset="/brand/mockups/portal-desktop-dark.png"
+              />
+              <img
+                src="/brand/mockups/portal-desktop-light.png"
+                alt="Backwark end-user portal for searching and restoring mail"
+                width="1440"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section closing" aria-labelledby="closing-heading">
+        <div class="section-inner closing-inner">
+          <h2 id="closing-heading">Ready when mail needs a way back.</h2>
+          <p class="section-lead">Open the app to connect a source and run your first backup.</p>
+          <a class="btn btn-primary" href="https://app.backwark.com">Open app</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand-link" href="/" aria-label="Backwark home">
+        <img
+          class="brand-mark brand-mark--light"
+          src="/brand/logo/symbol-small-light.svg"
+          alt=""
+          width="28"
+          height="28"
+          aria-hidden="true"
+        />
+        <img
+          class="brand-mark brand-mark--dark"
+          src="/brand/logo/symbol-small-dark.svg"
+          alt=""
+          width="28"
+          height="28"
+          aria-hidden="true"
+        />
+        <span>Backwark</span>
+      </a>
+      <p>© <span data-year>2026</span> Backwark. Granular email backup and point-in-time restore.</p>
+      <p>
+        <a href="mailto:hello@backwark.com">hello@backwark.com</a>
+        ·
+        <a href="https://app.backwark.com">app.backwark.com</a>
+      </p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -12,6 +12,29 @@ concurrency:
 permissions:
   contents: read
 
+# Inline gate (same steps as backwark/platform-ci pr-validate).
+# This repo is public; private reusable workflows are not callable without
+# extra Actions access on platform-ci.
 jobs:
   validate:
-    uses: backwark/platform-ci/.github/workflows/pr-validate.yml@64b9ad7cb976a3c1abf0fe813644f67e08efb159
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "9"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm run lint
+      - name: Typecheck
+        run: pnpm run typecheck
+      - name: Test
+        run: pnpm run test
+      - name: Build
+        run: pnpm run build

@@ -28,7 +28,7 @@ pnpm run dev   # http://127.0.0.1:4310
 
 ## CI
 
-Pull requests and pushes to `main` run `backwark/platform-ci` `pr-validate` (lint / typecheck / test / build) pinned by commit SHA.
+Pull requests and pushes to `main` run an inline Actions workflow (lint / typecheck / test / build). The gate mirrors `backwark/platform-ci` `pr-validate` steps; it is inlined because this public repo cannot call private reusable workflows without extra Actions access.
 
 ## Links
 

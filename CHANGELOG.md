@@ -8,5 +8,5 @@ All notable changes to this project are documented in this file.
 
 - Initial public marketing landing for `backwark.com`.
 - Vite static site using Backwark brand tokens, lockups, favicons, OG images, and product mockups.
-- CI via `backwark/platform-ci` reusable `pr-validate` workflow.
+- Inline GitHub Actions CI (lint / typecheck / test / build); mirrors `platform-ci` `pr-validate` without calling the private reusable workflow.
 - README with Cloudflare Pages build command and `dist` output directory.

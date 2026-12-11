@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.4.0 — 2026-12-11
+
+### Added
+
+- Landing internationalization for English, Spanish, French, Italian, and Portuguese: hero, primary navigation CTAs, footer tagline, cookie banner labels, and document title/description.
+- Header language switcher (globe, flag, and native language name) with preference stored in cookie `bw_lang` (`Domain=.backwark.com` on production hosts, `localStorage` fallback).
+
+### Changed
+
+- Version aligned with Backwark portal v0.4 release track.
+
 ## 0.1.4 — 2026-12-11
 
 ### Added

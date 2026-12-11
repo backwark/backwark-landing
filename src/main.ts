@@ -1,8 +1,11 @@
 import "./styles.css";
+import { initAnalytics } from "./analytics";
 
 document.querySelectorAll<HTMLElement>("[data-year]").forEach((el) => {
   el.textContent = String(new Date().getFullYear());
 });
+
+initAnalytics();
 
 const revealTargets = document.querySelectorAll<HTMLElement>(
   ".hero-copy, .hero-visual, .steps li, .pillars li, .product-figure, .closing-inner",

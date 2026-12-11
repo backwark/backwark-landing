@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.1.1 — 2026-12-11
+
+### Added
+
+- Consent-gated Google Analytics 4: cookie banner; `gtag` loads only after Accept.
+- Build-time env `PUBLIC_GA4_MEASUREMENT_ID` (Vite `envPrefix` includes `PUBLIC_`). When empty, no GA4 scripts and no banner (default until a GA4 property exists).
+- README Cloudflare Pages section: build command, output directory, Node 22, env vars, custom domains `backwark.com` + `www.backwark.com`, and `wrangler pages deploy` direct-upload fallback.
+- `.env.example` documenting `PUBLIC_GA4_MEASUREMENT_ID`.
+
 ## 0.1.0 — 2026-12-11
 
 ### Added

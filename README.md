@@ -25,7 +25,7 @@ Use these values when creating or updating the Pages project (do not change DNS 
 | Variable | Production value | Notes |
 | --- | --- | --- |
 | `NODE_VERSION` | `22` | Ensures the build image uses Node 22. |
-| `PUBLIC_GA4_MEASUREMENT_ID` | _(leave empty)_ | Vite public env. When empty, the site ships **no** GA4 / gtag code and no analytics cookie banner. Set to a GA4 Measurement ID (e.g. `G-XXXXXXXX`) only after a GA4 property exists; gtag loads **only after** the visitor accepts the cookie banner. |
+| `PUBLIC_GA4_MEASUREMENT_ID` | `G-FGV34K971L` | Vite public env. **Production value is set by Joel as a Cloudflare Pages environment variable** — do **not** hardcode it into the repo or build config. When empty (local default), the site ships **no** GA4 / gtag code and no analytics cookie banner. When set, gtag loads **only after** the visitor accepts the cookie banner. |
 
 Also available locally as the same name in `.env` / `.env.local` (see `.env.example`). Equivalent Vite-style name `VITE_GA4_MEASUREMENT_ID` is **not** used; prefer `PUBLIC_GA4_MEASUREMENT_ID`.
 

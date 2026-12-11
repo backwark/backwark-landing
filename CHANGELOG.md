@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.1.2 — 2026-12-11
+
+### Changed
+
+- Documented production `PUBLIC_GA4_MEASUREMENT_ID` (`G-FGV34K971L`) in README. Value remains a Cloudflare Pages env var set by Joel — not hardcoded into the build.
+
 ## 0.1.1 — 2026-12-11
 
 ### Added

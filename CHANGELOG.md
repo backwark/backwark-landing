@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.1.3 — 2026-12-11
+
+### Fixed
+
+- GA4 `gtag` shim now pushes the `Arguments` object into `dataLayer` (regular function, no rest params). Rest-params Array broke `g/collect` after Accept even though `gtag.js` loaded.
+
 ## 0.1.2 — 2026-12-11
 
 ### Changed

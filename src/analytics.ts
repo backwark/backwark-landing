@@ -36,8 +36,10 @@ function loadGtag(measurementId: string): void {
   }
 
   window.dataLayer = window.dataLayer ?? [];
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args);
+  // GA4 requires the Arguments object (not a rest-params Array).
+  window.gtag = function () {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer?.push(arguments);
   };
   window.gtag("js", new Date());
   window.gtag("config", measurementId, { anonymize_ip: true });

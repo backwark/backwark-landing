@@ -1,6 +1,6 @@
 {
   "name": "backwark-landing",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "Backwark marketing landing for backwark.com (static build for Cloudflare Pages)",
   "type": "module",

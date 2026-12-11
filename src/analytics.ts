@@ -1,5 +1,8 @@
 const CONSENT_KEY = "bw_cookie_consent";
-const MEASUREMENT_ID = (import.meta.env.PUBLIC_GA4_MEASUREMENT_ID as string | undefined)?.trim() ?? "";
+const CONSENT_MAX_AGE = 60 * 60 * 24 * 183; // ~6 months
+const MEASUREMENT_ID =
+  (import.meta.env.PUBLIC_GA4_MEASUREMENT_ID as string | undefined)?.trim() ??
+  "";
 
 type ConsentValue = "accepted" | "declined";
 
@@ -10,7 +13,7 @@ declare global {
   }
 }
 
-function readConsent(): ConsentValue | null {
+function readLocal(): ConsentValue | null {
   try {
     const value = localStorage.getItem(CONSENT_KEY);
     if (value === "accepted" || value === "declined") {
@@ -22,12 +25,71 @@ function readConsent(): ConsentValue | null {
   return null;
 }
 
-function writeConsent(value: ConsentValue): void {
+function writeLocal(value: ConsentValue): void {
   try {
     localStorage.setItem(CONSENT_KEY, value);
   } catch {
     // Ignore persistence failures; session still respects the choice.
   }
+}
+
+function readCookie(): ConsentValue | null {
+  const parts = document.cookie ? document.cookie.split(";") : [];
+  for (const partRaw of parts) {
+    const part = partRaw.trim();
+    const eq = part.indexOf("=");
+    if (eq < 0) continue;
+    if (part.slice(0, eq) !== CONSENT_KEY) continue;
+    try {
+      const decoded = decodeURIComponent(part.slice(eq + 1));
+      if (decoded === "accepted" || decoded === "declined") {
+        return decoded;
+      }
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+function sharedDomainAttr(): string {
+  const host = location.hostname;
+  if (host === "localhost" || host === "127.0.0.1" || host.endsWith(".local")) {
+    return "";
+  }
+  if (host === "backwark.com" || host.endsWith(".backwark.com")) {
+    return "; Domain=.backwark.com";
+  }
+  return "";
+}
+
+function writeCookie(value: ConsentValue): void {
+  const secure = location.protocol === "https:" ? "; Secure" : "";
+  document.cookie =
+    `${CONSENT_KEY}=${encodeURIComponent(value)}` +
+    "; Path=/" +
+    `; Max-Age=${CONSENT_MAX_AGE}` +
+    "; SameSite=Lax" +
+    secure +
+    sharedDomainAttr();
+}
+
+function readConsent(): ConsentValue | null {
+  const fromCookie = readCookie();
+  if (fromCookie) {
+    return fromCookie;
+  }
+  const fromLocal = readLocal();
+  if (fromLocal) {
+    writeCookie(fromLocal);
+    return fromLocal;
+  }
+  return null;
+}
+
+function writeConsent(value: ConsentValue): void {
+  writeCookie(value);
+  writeLocal(value);
 }
 
 function loadGtag(measurementId: string): void {

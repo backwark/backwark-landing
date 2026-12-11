@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.1.4 — 2026-12-11
+
+### Added
+
+- Shared consent cookie `bw_cookie_consent` with `Domain=.backwark.com`, Path=/, Secure, SameSite=Lax, ~6 months. localStorage remains fallback and migrates into the cookie when present.
+
+### Changed
+
+- Cookie banner copy polished so the full preference text stays readable on desktop; privacy wording is neutral until a dedicated privacy page exists.
+
 ## 0.1.3 — 2026-12-11
 
 ### Fixed

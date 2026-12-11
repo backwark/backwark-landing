@@ -1,5 +1,8 @@
 import "./styles.css";
 import { initAnalytics } from "./analytics";
+import { initI18n } from "./i18n";
+
+initI18n();
 
 document.querySelectorAll<HTMLElement>("[data-year]").forEach((el) => {
   el.textContent = String(new Date().getFullYear());

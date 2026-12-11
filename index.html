@@ -44,10 +44,10 @@
     />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main" data-i18n-key="skipLink">Skip to content</a>
 
     <header class="site-header">
-      <a class="brand-link" href="/" aria-label="Backwark home">
+      <a class="brand-link" href="/" aria-label="Backwark home" data-i18n-aria="brand.homeAria">
         <img
           class="brand-mark brand-mark--light"
           src="/brand/logo/lockup-horizontal-light.svg"
@@ -65,9 +65,42 @@
         />
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="#restore">Restore</a>
-        <a href="#protect">Protect</a>
-        <a class="btn btn-primary btn-compact" href="https://app.backwark.com">Open app</a>
+        <a href="#restore" data-i18n-key="nav.restore">Restore</a>
+        <a href="#protect" data-i18n-key="nav.protect">Protect</a>
+        <div class="lang-switcher" data-lang-switcher>
+          <button
+            type="button"
+            class="lang-switcher-toggle"
+            data-lang-toggle
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-label="Language"
+            data-i18n-aria="lang.switcherLabel"
+          >
+            <span class="lang-switcher-globe" aria-hidden="true">🌐</span>
+            <span data-lang-current>🇬🇧 English</span>
+          </button>
+          <ul class="lang-switcher-menu" data-lang-menu role="listbox" hidden>
+            <li>
+              <button type="button" role="option" data-lang-option="en">🇬🇧 English</button>
+            </li>
+            <li>
+              <button type="button" role="option" data-lang-option="es">🇪🇸 Español</button>
+            </li>
+            <li>
+              <button type="button" role="option" data-lang-option="fr">🇫🇷 Français</button>
+            </li>
+            <li>
+              <button type="button" role="option" data-lang-option="it">🇮🇹 Italiano</button>
+            </li>
+            <li>
+              <button type="button" role="option" data-lang-option="pt">🇵🇹 Português</button>
+            </li>
+          </ul>
+        </div>
+        <a class="btn btn-primary btn-compact" href="https://app.backwark.com" data-i18n-key="nav.openApp"
+          >Open app</a
+        >
       </nav>
     </header>
 
@@ -75,14 +108,18 @@
       <section class="hero" aria-labelledby="hero-heading">
         <div class="hero-copy">
           <p class="brand-word" aria-hidden="true">Backwark</p>
-          <h1 id="hero-heading">Restore any message from any moment.</h1>
-          <p class="hero-lead">
+          <h1 id="hero-heading" data-i18n-key="hero.h1">Restore any message from any moment.</h1>
+          <p class="hero-lead" data-i18n-key="hero.lead">
             Granular email backup for Stalwart and IMAP — pick a point in time, then restore a
             message, a folder, or a whole mailbox.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="https://app.backwark.com">Open app</a>
-            <a class="btn btn-ghost" href="#restore">See how restore works</a>
+            <a class="btn btn-primary" href="https://app.backwark.com" data-i18n-key="hero.cta.openApp"
+              >Open app</a
+            >
+            <a class="btn btn-ghost" href="#restore" data-i18n-key="hero.cta.seeRestore"
+              >See how restore works</a
+            >
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
@@ -205,7 +242,7 @@
     </main>
 
     <footer class="site-footer">
-      <a class="brand-link" href="/" aria-label="Backwark home">
+      <a class="brand-link" href="/" aria-label="Backwark home" data-i18n-aria="brand.homeAria">
         <img
           class="brand-mark brand-mark--light"
           src="/brand/logo/symbol-small-light.svg"
@@ -224,7 +261,10 @@
         />
         <span>Backwark</span>
       </a>
-      <p>© <span data-year>2026</span> Backwark. Granular email backup and point-in-time restore.</p>
+      <p>
+        © <span data-year>2026</span> Backwark.
+        <span data-i18n-key="footer.tagline">Granular email backup and point-in-time restore.</span>
+      </p>
       <p>
         <a href="mailto:hello@backwark.com">hello@backwark.com</a>
         ·
@@ -242,17 +282,19 @@
     >
       <div class="cookie-consent-inner">
         <div class="cookie-consent-copy">
-          <p id="cookie-consent-title" class="cookie-consent-title">Cookie preferences</p>
-          <p id="cookie-consent-desc">
+          <p id="cookie-consent-title" class="cookie-consent-title" data-i18n-key="cookie.title">
+            Cookie preferences
+          </p>
+          <p id="cookie-consent-desc" data-i18n-key="cookie.desc">
             We use optional analytics cookies to understand how Backwark is used. You can accept
             analytics or continue without them. See our privacy information for more detail.
           </p>
         </div>
         <div class="cookie-consent-actions">
-          <button type="button" class="btn btn-ghost btn-compact" data-consent-decline>
+          <button type="button" class="btn btn-ghost btn-compact" data-consent-decline data-i18n-key="cookie.decline">
             Decline
           </button>
-          <button type="button" class="btn btn-primary btn-compact" data-consent-accept>
+          <button type="button" class="btn btn-primary btn-compact" data-consent-accept data-i18n-key="cookie.accept">
             Accept
           </button>
         </div>
